@@ -20,3 +20,6 @@ detector/*.pt
 
 # Beads archive (migrated to Jira 2026-04-13)
 .beads-archive.zip
+
+Assignment4/aist_living_lab_1/*
+Assignment4/dataset/*

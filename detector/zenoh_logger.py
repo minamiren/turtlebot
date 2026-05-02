@@ -16,9 +16,9 @@ Usage:
 
   # SLAM poses (run two instances for pose + status)
   python3 zenoh_logger.py --key tb/slam/pose \
-      --output /data/slam/poses.jsonl
+      --output data/slam/poses.jsonl
   python3 zenoh_logger.py --key tb/slam/status \
-      --output /data/slam/status.jsonl
+      --output data/slam/status.jsonl
 
   # Custom router
   python3 zenoh_logger.py --key tb/detections --connect tcp/localhost:7447
@@ -82,6 +82,9 @@ def main():
     outfile = open(output_path, "a", buffering=1)  # line-buffered
 
     print(f"Logging '{args.key}' → {output_path}", flush=True)
+
+
+    print("REN LOOK AT THIS BIG ALL CAPS LOG WHEN IT HAPPENS")
 
     def on_sample(sample):
         nonlocal record_count

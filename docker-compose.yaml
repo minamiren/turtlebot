@@ -225,6 +225,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile.torch.gpu
+    user: root
     network_mode: host
     ipc: host
     volumes:
@@ -258,6 +259,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile.torch.gpu
+    user: root
     network_mode: host
     ipc: host
     volumes:
