@@ -24,6 +24,16 @@ As you can see, the red assumed pose goes until the first turn (the green is par
 
 The project assignment was altered to be purely showing the functionality of the demo video. In order to run the demo, these were the commands that I used inside the cloned stella_vslam repository:
 
+```
+xhost +local:
+
+docker run -it --rm --privileged -e DISPLAY=$DISPLAY -v /tmp/.X11-unix/:/tmp/.X11-unix:ro -v /home/ren/workspaces/turtlebot3_ws/src/new-maze/turtlebot-maze/Assignment4/aist_living_lab_1/:/stella_vslam_examples/build/aist_living_lab_1 stella_vslam-iridescence
+
+curl -sL "https://github.com/stella-cv/FBoW_orb_vocab/raw/main/orb_vocab.fbow" -o orb_vocab.fbow
+
+./run_video_slam -v ./orb_vocab.fbow -m ./aist_living_lab_1/video.mp4 -c ../../../stella_vslam/example/aist/equirectangular.yaml --frame-skip 3 --no-sleep --map-db-out map.msg 
+```
+
 The video of VSLAM being ran and my quick demo overview of how it works [can be found here.](https://youtu.be/KQuH74Neh9k)
 
 # Task 3 - VSLAM Integration
